@@ -4,6 +4,8 @@ pyRadioHeadRF95
 
 The library is developed and tested using a Dragino LoRa shield.
 
+The forked version is aimed at working on DDBOATS marine robots, bcm2835 has been included to make the installation easier on the bot.
+
 Requirements:
 ---------
 - bcm2835 (http://www.airspayce.com/mikem/bcm2835) 
