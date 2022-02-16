@@ -32,9 +32,11 @@ rf95.setFrequency(868)
 rf95.setTxPower(16, False) # default 14, useRFO=False
 
 print ("StartUp Done!")
+cnt = 0
 
 while True:
-    msg = tx_msg
+    cnt += 1
+    msg = tx_msg+"_%4.4d"%(cnt)
     print ("Sending...")
     ret = rf95.sendtoWait(msg, len(msg), SERVER_ADDRESS)
     print ("Sent " + str(ret))
