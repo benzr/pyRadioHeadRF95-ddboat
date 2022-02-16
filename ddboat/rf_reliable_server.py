@@ -37,5 +37,5 @@ while True:
 		ret = rf95.sendtoWait(msg, len(msg), source)
 		print "Sent " + str(ret)
 
-		time.sleep(0.05)
+	time.sleep(0.05)
 

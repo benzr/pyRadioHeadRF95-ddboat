@@ -35,11 +35,11 @@ while True:
     ret = rf95.sendtoWait(msg, len(msg), SERVER_ADDRESS)
     print ("Sent " + str(ret))
 
-    time.sleep(0.4)
+    time.sleep(0.1)
     
     if rf95.available():
         (msg, l, source) = rf95.recvfromAck()
         print ("Received: " + msg + " (" + str(l) + ") from: " + str(source))
 
-    time.sleep(10)
+    time.sleep(5)
 
