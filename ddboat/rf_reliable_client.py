@@ -18,9 +18,9 @@ try:
     CLIENT_ADDRESS = int(sys.argv[2])
 except:
     pass
-tx_msg = "Hello\0"
+tx_msg = "Hello"
 try:
-    tx_msg = sys.argv[3]+'\0'
+    tx_msg = sys.argv[3]
 except:
     pass
 
@@ -36,8 +36,8 @@ cnt = 0
 
 while True:
     cnt += 1
-    msg = tx_msg+"_%4.4d"%(cnt)
-    print ("Sending...")
+    msg = tx_msg+"_%4.4d"%(cnt)+'\0'
+    print ("Sending ",msg," ...")
     ret = rf95.sendtoWait(msg, len(msg), SERVER_ADDRESS)
     print ("Sent " + str(ret))
 
