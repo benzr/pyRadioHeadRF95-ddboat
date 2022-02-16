@@ -16,11 +16,12 @@ sudo ./rf_reliable_server.bash serverId
 sudo ./rf_reliable_client.bash serverId clientId txMsg
 ```
 
-Simple test with 2 DDBOATS (clients) and Ground station (server) :
-- ground station with ID 224
+Simple test can be conducted with 2 DDBOATS (clients) and Ground Station (server) :
+- Ground Station with ID 224
 - DDBOAT 1 with ID 201
 - DDBOAT 20 with ID 220
-on ground station, run :
+
+On ground station, run :
 ```bash
 cd ~/git/pyRadioHeadRF95/ddboat
 sudo ./rf_reliable_server.bash 224
