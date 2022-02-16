@@ -3,7 +3,7 @@ export LD_LIBRARY_PATH=${LORA_PATH}
 export PYTHONPATH=${LORA_PATH}
 server_id=1
 if [ ! -n "$1" ]; then
-  server_id=1
+  server_id=$1
 fi
 python ${LORA_PATH}/ddboat/rf_reliable_server.py ${server_id}
 
