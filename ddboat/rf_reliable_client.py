@@ -8,8 +8,17 @@ sys.path.append(os.path.dirname(__file__) + "/../")
 import pyRadioHeadRF95 as radio
 import time
 
-CLIENT_ADDRESS = 220 
-SERVER_ADDRESS = 201
+SERVER_ADDRESS = 1
+CLIENT_ADDRESS = 2 
+try:
+    SERVER_ADDRESS = int(sys.argv[1])
+except:
+    pass
+try:
+    CLIENT_ADDRESS = int(sys.argv[2])
+except:
+    pass
+
 
 rf95 = radio.RF95()
 rf95.init()

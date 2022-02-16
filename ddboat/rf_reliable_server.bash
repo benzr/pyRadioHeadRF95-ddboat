@@ -1,4 +1,13 @@
 LORA_PATH=/home/pi/git/pyRadioHeadRF95
 export LD_LIBRARY_PATH=${LORA_PATH}
 export PYTHONPATH=${LORA_PATH}
-python ${LORA_PATH}/ddboat/rf_reliable_server.py
+server_id=1
+client_id=2
+if [ ! -n "$1" ]; then
+  server_id=1
+fi
+if [ ! -n "$2" ]; then
+  client_id=2
+fi
+python ${LORA_PATH}/ddboat/rf_reliable_server.py ${server_id} ${client_id}
+
