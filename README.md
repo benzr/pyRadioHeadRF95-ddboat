@@ -16,6 +16,26 @@ sudo ./rf_reliable_server.bash serverId
 sudo ./rf_reliable_client.bash serverId clientId txMsg
 ```
 
+Simple test with 2 DDBOATS (clients) and Ground station (server) :
+- ground station with ID 224
+- DDBOAT 1 with ID 201
+- DDBOAT 20 with ID 220
+on ground station, run :
+```bash
+cd ~/git/pyRadioHeadRF95/ddboat
+sudo ./rf_reliable_server.bash 224
+```
+on DDBOAT 1, run :
+```bash
+cd ~/git/pyRadioHeadRF95/ddboat
+sudo ./rf_reliable_server.bash 224 201 "I am BOAT01"
+```
+and on DDBOAT 20, run :
+```bash
+cd ~/git/pyRadioHeadRF95/ddboat
+sudo ./rf_reliable_server.bash 224 220 "I am DDBOAT20"
+```
+
 Notes on TX power for RF95:
 ---------
 - https://lowpowerlab.com/forum/rf-range-antennas-rfm69-library/how-to-set-and-read-lora-settings-for-better-range/
