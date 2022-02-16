@@ -9,13 +9,8 @@ import pyRadioHeadRF95 as radio
 import time
 
 SERVER_ADDRESS = 1
-CLIENT_ADDRESS = 2 
 try:
     SERVER_ADDRESS = int(sys.argv[1])
-except:
-    pass
-try:
-    CLIENT_ADDRESS = int(sys.argv[2])
 except:
     pass
 
