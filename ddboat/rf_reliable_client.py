@@ -18,7 +18,11 @@ try:
     CLIENT_ADDRESS = int(sys.argv[2])
 except:
     pass
-
+tx_msg = "Hello\0"
+try:
+    tx_msg = sys.argv[3]+'\0'
+except:
+    pass
 
 rf95 = radio.RF95()
 rf95.init()
@@ -30,7 +34,7 @@ rf95.setTxPower(16, False) # default 14, useRFO=False
 print ("StartUp Done!")
 
 while True:
-    msg = "Hello\0"
+    msg = tx_msg
     print ("Sending...")
     ret = rf95.sendtoWait(msg, len(msg), SERVER_ADDRESS)
     print ("Sent " + str(ret))

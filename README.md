@@ -10,9 +10,10 @@ cd ~/git
 git clone https://github.com/bnzr/pyRadioHeadRF95.git 
 cd pyRadioHeadRF95/ddboat
 # on server LORA (serverId on one byte default 1)
-sudo ./rf_reliable_server.bash serverId
+sudo ./rf_reliable_server.bash serverId 
 # on client LORA (clientId on one byte different for each client, default 2)
-sudo ./rf_reliable_client.bash clientId
+# txMsg is the message to be sent to server
+sudo ./rf_reliable_client.bash serverId clientId txMsg
 ```
 
 Notes on TX power for RF95:
