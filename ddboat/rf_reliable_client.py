@@ -25,7 +25,7 @@ rf95.init()
 rf95.managerInit(CLIENT_ADDRESS)
 
 rf95.setFrequency(868)
-rf95.setTxPower(14, False)
+rf95.setTxPower(16, False) # default 14, useRFO=False
 
 print ("StartUp Done!")
 

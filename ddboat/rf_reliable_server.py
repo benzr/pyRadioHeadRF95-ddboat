@@ -19,7 +19,7 @@ rf95 = radio.RF95()
 rf95.managerInit(SERVER_ADDRESS)
 
 rf95.setFrequency(868)
-rf95.setTxPower(14, False)
+rf95.setTxPower(16, False) # default 14, useRFO=False
 
 print "StartUp Done!"
 print "Receiving..."

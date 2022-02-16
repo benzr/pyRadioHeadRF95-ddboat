@@ -4,7 +4,16 @@ pyRadioHeadRF95
 
 The library is developed and tested using a Dragino LoRa shield.
 
-The forked version is aimed at working on DDBOATS marine robots, bcm2835 has been included to make the installation easier on the robot.
+The forked version is aimed at working on DDBOATS marine robots, bcm2835 has been included to make the installation easier on the robot :
+```bash
+cd ~/git
+git clone https://github.com/bnzr/pyRadioHeadRF95.git 
+cd pyRadioHeadRF95/ddboat
+# on server LORA (serverId on one byte default 1)
+sudo ./rf_reliable_server.bash serverId
+# on client LORA (clientId on one byte different for each client, default 2)
+sudo ./rf_reliable_client.bash clientId
+```
 
 Notes on TX power for RF95:
 ---------
