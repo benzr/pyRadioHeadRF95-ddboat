@@ -13,10 +13,12 @@ Notes on TX power for RF95:
 
 Notes on installing Dragino GPS/LORA shield on RPI 3:
 ---------
-If you want to send the GPS messages by radio and if you haven't yet installed the Dragino GPS/LORA shield on your RPI 3, you can use this link to do it :
+If you want to send the GPS messages by radio tou need the GPS of the Dragino GPS/LORA shield working properly. On DDBOATS, all is already installed and you can skip this section.
+If it's not yet installed on your RPI 3, you can use this link to do it :
 
 https://wiki.dragino.com/index.php?title=Getting_GPS_to_work_on_Raspberry_Pi_3_Model_B
 
+Main operations are recalled here :
 ```bash
 sudo vi /boot/config.txt
 ```
