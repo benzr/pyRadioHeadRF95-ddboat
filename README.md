@@ -29,12 +29,12 @@ sudo ./rf_reliable_server.bash 224
 on DDBOAT 1, run :
 ```bash
 cd ~/git/pyRadioHeadRF95/ddboat
-sudo ./rf_reliable_client.bash 224 201 "I am DDBOAT01"
+sudo ./rf_reliable_client.bash 224 201 "DDBOAT01"
 ```
 and on DDBOAT 20, run :
 ```bash
 cd ~/git/pyRadioHeadRF95/ddboat
-sudo ./rf_reliable_client.bash 224 220 "I am DDBOAT20"
+sudo ./rf_reliable_client.bash 224 220 "DDBOAT20"
 ```
 
 Notes on TX power for RF95:
