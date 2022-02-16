@@ -4,13 +4,86 @@ pyRadioHeadRF95
 
 The library is developed and tested using a Dragino LoRa shield.
 
-The forked version is aimed at working on DDBOATS marine robots, bcm2835 has been included to make the installation easier on the bot.
+The forked version is aimed at working on DDBOATS marine robots, bcm2835 has been included to make the installation easier on the robot.
+
+Notes on TX power for RF95:
+---------
+- https://lowpowerlab.com/forum/rf-range-antennas-rfm69-library/how-to-set-and-read-lora-settings-for-better-range/
+- https://learn.adafruit.com/radio-featherwing/using-the-rfm-9x-radio
+
+Notes on installing Dragino GPS/LORA shield on RPI 3:
+---------
+If you want to send the GPS messages by radio tou need the GPS of the Dragino GPS/LORA shield working properly. On DDBOATS, all is already installed and you can skip this section.
+If it's not yet installed on your RPI 3, you can use this link to do it :
+
+https://wiki.dragino.com/index.php?title=Getting_GPS_to_work_on_Raspberry_Pi_3_Model_B
+
+Main operations are recalled here :
+```bash
+sudo vi /boot/config.txt
+```
+add these lines at the end :
+
+```bash
+dtparam=spi=on
+dtoverlay=pi3-disable-bt-overlay
+core_freq=250
+enable_uart=1
+force_turbo=1
+```
+
+then add **dwc_otg.lpm_enable=0** in /boot/cmdline.txt :
+```bash
+sudo vi /boot/$ sudo vi /boot/config.txt
+cat /boot/config.txt
+```
+should give something like this :
+```bash
+dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=PARTUUID=380ee790-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
+```
+the you will have to get the archive :
+http://www.dragino.com/downloads/index.php?dir=LoraShield/&file=pi3-miniuart-bt-overlay.zip
+
+to decompress and copy the it in **/boot/overlays/** and in */* :
+```bash
+sudo cp pi3-miniuart-bt-overlay.dtb /boot/overlays/
+sudo cp pi3-miniuart-bt-overlay.dtb /
+```
+then reboot, a device /dev/ttyS0 shlould have been created
+```bash
+sudo cat /dev/ttyS0
+```
+should give messages like that
+```bash
+$GPGSV,3,3,10,19,21,105,24,05,02,183,15*78
+$GPGLL,4825.0803,N,00428.3618,W,100520.000,A,A*4F
+$GPTXT,01,01,02,ANTSTATUS=OPEN*2B
+```
+
+To solve permission problem on /dev/ttyS0 and use it as standard user, try this :
+- remove “console=serial0,115200” and “console=tty1” in “/boot/cmdline.txt”
+- add the user to the dialout group “sudo adduser your_username dialout”
+and reboot.
+
 
 Requirements:
 ---------
 - bcm2835 (http://www.airspayce.com/mikem/bcm2835) 
 - cffi (http://cffi.readthedocs.io/en/latest/index.html)
 
+To meet these requirements, the proposed way on DDBOATS is to install **cffi** with apt :
+```bash
+sudo apt install libffi-dev
+sudo pip install cffi
+```
+and to compile, build and install bcm2835 from the .tar.gz archive:
+```bash
+tar xf bcm2835-1.55.tar.gz 
+cd bcm2835-1.55/
+./configure 
+make
+sudo make install
+```
 
 Compiling:
 ----------
