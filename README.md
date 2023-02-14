@@ -17,7 +17,7 @@ sudo ./rf_reliable_client.bash serverId clientId txMsg
 ```
 Note that repo https://github.com/bnzr/pyRadioHeadRF95.git can also be used (may be outdated) 
 ```bash
-git clone https://gitlab.ensta-bretagne.fr/zerrbe/pyRadioHeadRF95-ddboat.git pyRadioHeadRF95
+git clone https://github.com/bnzr/pyRadioHeadRF95.git
 ```
 
 Simple test can be conducted with 2 DDBOATS (clients) and Ground Station (server) :
