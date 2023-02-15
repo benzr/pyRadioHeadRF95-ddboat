@@ -7,7 +7,7 @@ INCLUDE       = -I$(RADIOHEADBASE)
 all: libradiohead.so
 
 libradiohead.so: RH_RF95.o RHMesh.o RHRouter.o RHReliableDatagram.o RHDatagram.o RasPi.o RHHardwareSPI.o RHSPIDriver.o RHGenericDriver.o RHGenericSPI.o adapter.o
-	$(CC) $(CFLAGS) -shared -o libradiohead.so *.o -lbcm2835
+	$(CC) $(CFLAGS) -shared -o libradiohead.so *.o -Lbcm2835-1.55/src -lbcm2835
 	rm *.o
 
 adapter.o: $(RADIOHEADBASE)/adapter.cpp
