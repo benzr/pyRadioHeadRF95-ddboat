@@ -2,6 +2,10 @@ pyRadioHeadRF95
 ===============
 **pyRadioHeadRF95** is a Python wrapper for the use of *RH_RF95* class of the *RadioHead* library on a Raspberry Pi.
 
+From Feb 2023, it has been replace by lora-daemon to cope with root execution problem :
+ - the  daemon code is here : https://gitlab.ensta-bretagne.fr/zerrbe/lora-daemon
+ - the Python driver for use on DDBOAT is here : https://gitlab.ensta-bretagne.fr/zerrbe/drivers-ddboat-v2
+
 The library is developed and tested using a Dragino LoRa shield.
 
 The forked version is aimed at working on DDBOATS marine robots, bcm2835 has been included to make the installation easier on the robot :

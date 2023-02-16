@@ -11,159 +11,166 @@ l[0] = 0
 src = ffi.new("uint8_t*")
 src[0] = 0
 
+
 class RF95:
+    # Bandwidth values
+    Bandwidth7K8HZ = 7800
+    Bandwidth10K4HZ = 10400
+    Bandwidth15K6HZ = 15600
+    Bandwidth20K8HZ = 20800
+    Bandwidth31K25HZ = 31250
+    Bandwidth41K7HZ = 41700
+    Bandwidth62K5HZ = 62500
+    Bandwidth125KHZ = 125000
+    Bandwidth250KHZ = 250000
+    Bandwidth500KHZ = 500000
 
-        # Bandwidth values
-        Bandwidth7K8HZ = 7800
-        Bandwidth10K4HZ = 10400
-        Bandwidth15K6HZ = 15600
-        Bandwidth20K8HZ = 20800
-        Bandwidth31K25HZ = 31250
-        Bandwidth41K7HZ = 41700
-        Bandwidth62K5HZ = 62500
-        Bandwidth125KHZ = 125000
-        Bandwidth250KHZ = 250000
-        Bandwidth500KHZ = 500000
+    # Spreading factor values
+    SpreadingFactor6 = 6
+    SpreadingFactor7 = 7
+    SpreadingFactor8 = 8
+    SpreadingFactor9 = 9
+    SpreadingFactor10 = 10
+    SpreadingFactor11 = 11
+    SpreadingFactor12 = 12
 
-        # Spreading factor values
-        SpreadingFactor6 = 6
-        SpreadingFactor7 = 7
-        SpreadingFactor8 = 8
-        SpreadingFactor9 = 9
-        SpreadingFactor10 = 10
-        SpreadingFactor11 = 11
-        SpreadingFactor12 = 12
+    # Coding rate denominator values
+    CodingRate4_5 = 5
+    CodingRate4_6 = 6
+    CodingRate4_7 = 7
+    CodingRate4_8 = 8
 
-        # Coding rate denominator values
-        CodingRate4_5 = 5
-        CodingRate4_6 = 6
-        CodingRate4_7 = 7
-        CodingRate4_8 = 8
+    def __init__(self):
 
-        def __init__(self):
+        ffi.cdef("int init();\
+            void setTxPower(int8_t power, bool useRFO);\
+            bool setFrequency(float centre);\
+            void setSpreadingFactor(int8_t sf);\
+            void setSignalBandwidth(long sbw);\
+            void setCodingRate4(int8_t denominator);\
+            int send(uint8_t* data, uint8_t len);\
+            int waitPacketSent();\
+            int waitAvailableTimeout(int ms);\
+            int available();\
+            int recv(char* buf, uint8_t* len);\
+            int maxMessageLength();\
+            int printRegisters();\
+            int enterSleepMode();\
+            int setModeIdle();\
+            int setModeTx();\
+            int setModeRx();\
+            int managerInit(int address);\
+            int sendtoWait(uint8_t* data, uint8_t len, uint8_t dst);\
+            int recvfromAck(char* buf, uint8_t* len, uint8_t* form);\
+            int recvfromAckTimeout(char* buf, uint8_t* len, uint16_t timeout, uint8_t* form);\
+            int setTimeout(uint16_t timeout);\
+            int retries();\
+            int setRetries(uint8_t retries);\
+            int retransmissions();\
+            int resetRetransmissions();")
 
-		ffi.cdef("int init();\
-                  void setTxPower(int8_t power, bool useRFO);\
-                  bool setFrequency(float centre);\
-                  void setSpreadingFactor(int8_t sf);\
-                  void setSignalBandwidth(long sbw);\
-                  void setCodingRate4(int8_t denominator);\
-		  int send(uint8_t* data, uint8_t len);\
-		  int waitPacketSent();\
-	  	  int waitAvailableTimeout(int ms);\
-	  	  int available();\
-	  	  int recv(char* buf, uint8_t* len);\
-	  	  int maxMessageLength();\
-	 	  int printRegisters();\
-	 	  int enterSleepMode();\
-	 	  int setModeIdle();\
-	 	  int setModeTx();\
-	 	  int setModeRx();\
-	  	  \
-	  	  int managerInit(int address);\
-	  	  int sendtoWait(uint8_t* data, uint8_t len, uint8_t dst);\
-	  	  int recvfromAck(char* buf, uint8_t* len, uint8_t* form);\
-	 	  int recvfromAckTimeout(char* buf, uint8_t* len, uint16_t timeout, uint8_t* form);\
-	  	  int setTimeout(uint16_t timeout);\
-		  int retries();\
-	 	  int setRetries(uint8_t retries);\
-	 	  int retransmissions();\
-	  	  int resetRetransmissions();")
-	
-		global radiohead 
-		path_string = os.path.dirname(__file__) + "/libradiohead.so"
-		radiohead = ffi.dlopen(path_string)
+        global radiohead
+        path_string = os.path.dirname(__file__) + "/libradiohead.so"
+        radiohead = ffi.dlopen(path_string)
 
-    		
-	def init(self):
-		r = radiohead.init()
-		if r != 0:
-                    raise RuntimeError("RF95 init failed - value: " + str(r))
+        # try init here
+        r = radiohead.init()
+        if r != 0:
+            raise RuntimeError("RF95 init failed - value: " + str(r))
 
-        def setTxPower(self, power, useRFO):
-                radiohead.setTxPower(power, useRFO)
 
-        def setFrequency(self, centre):
-                r = radiohead.setFrequency(centre)
-                return r
+    # this function seems not used (added at the end of __init__())
+    # def init(self):
+    #     r = radiohead.init()
+    #     if r != 0:
+    #         raise RuntimeError("RF95 init failed - value: " + str(r))
+    #     print("init",dir(r))
 
-        def setSpreadingFactor(self, sf):
-                radiohead.setSpreadingFactor(sf)
+    def setTxPower(self, power, useRFO):
+        print ("setTxPower",power,useRFO)
+        radiohead.setTxPower(power, useRFO)
 
-        def setSignalBandwidth(self, sbw):
-                radiohead.setSignalBandwidth(sbw)
+    def setFrequency(self, centre):
+        r = radiohead.setFrequency(centre)
+        return r
 
-        def setCodingRate4(seld, denominator):
-                radiohead.setCodingRate4(denominator)
+    def setSpreadingFactor(self, sf):
+        radiohead.setSpreadingFactor(sf)
 
-	def managerInit(self, address):
-		radiohead.managerInit(address)
+    def setSignalBandwidth(self, sbw):
+        radiohead.setSignalBandwidth(sbw)
 
-	def send(self, data, l):
-		r = radiohead.send(data, l)
-		if r != 0:
-			raise RuntimeError("nRF24 send failed")
+    def setCodingRate4(seld, denominator):
+        radiohead.setCodingRate4(denominator)
 
-	def waitPacketSent(self):
-		radiohead.waitPacketSent()
+    def managerInit(self, address):
+        radiohead.managerInit(address)
 
-	def waitAvailableTimeout(self):
-		radiohead.waitAvailableTimeout()
+    def send(self, data, l):
+        r = radiohead.send(data, l)
+        if r != 0:
+            raise RuntimeError("nRF24 send failed")
 
-	def available(self):
-		b = radiohead.available()
-		if (b == 1):
-			return True
-		else:
-			return False
+    def waitPacketSent(self):
+        radiohead.waitPacketSent()
 
-	def recv(self):
-		radiohead.recv(buf, l)
-		return (ffi.string(buf), l[0])
+    def waitAvailableTimeout(self):
+        radiohead.waitAvailableTimeout()
 
-	def maxMessageLength(self):
-		return radiohead.maxMessageLength()
+    def available(self):
+        b = radiohead.available()
+        if (b == 1):
+            return True
+        else:
+            return False
 
-	def printRegisters(self):
-		radiohead.printRegisters()
+    def recv(self):
+        radiohead.recv(buf, l)
+        return (ffi.string(buf), l[0])
 
-	def sleep(self):
-		radiohead.enterSleepMode()
+    def maxMessageLength(self):
+        return radiohead.maxMessageLength()
 
-	def recvfromAck(self):
-		radiohead.recvfromAck(buf, l, src)
-		return (ffi.string(buf), l[0], src[0])
+    def printRegisters(self):
+        radiohead.printRegisters()
 
-	def recvfromAckTimeout(self, timeout):
-		ris = radiohead.recvfromAck(buf, l, timeout, src)
-		if ris > 0:
-			return (ffi.string(buf), l[0], src[0])
-		else:
-			return ("", -1, -1)
+    def sleep(self):
+        radiohead.enterSleepMode()
 
-	def sendtoWait(self, data, l, dst):
-		return radiohead.sendtoWait(data, l, dst)
+    def recvfromAck(self):
+        radiohead.recvfromAck(buf, l, src)
+        return (ffi.string(buf), l[0], src[0])
 
-	def retries(self):
-		return radiohead.retries()
+    def recvfromAckTimeout(self, timeout):
+        ris = radiohead.recvfromAck(buf, l, timeout, src)
+        if ris > 0:
+            return (ffi.string(buf), l[0], src[0])
+        else:
+            return ("", -1, -1)
 
-	def setRetries(self, retries):
-		radiohead.setRetries(retries)
+    def sendtoWait(self, data, l, dst):
+        return radiohead.sendtoWait(data, l, dst)
 
-	def retransmissions(self):
-		return radiohead.retransmissions()
+    def retries(self):
+        return radiohead.retries()
 
-	def resetRetransmissions(self):
-		radiohead.resetRetransmissions()
+    def setRetries(self, retries):
+        radiohead.setRetries(retries)
 
-	def setTimeout(self, timeout):
-		radiohead.setTimeout(timeout)
-	
-	def setModeIdle(self):
-		radiohead.setModeIdle()
-	
-	def setModeTx(self):
-		radiohead.setModeTx()
-	
-	def setModeRx(self):
-		radiohead.setModeRx()
+    def retransmissions(self):
+        return radiohead.retransmissions()
+
+    def resetRetransmissions(self):
+        radiohead.resetRetransmissions()
+
+    def setTimeout(self, timeout):
+        radiohead.setTimeout(timeout)
+
+    def setModeIdle(self):
+        radiohead.setModeIdle()
+
+    def setModeTx(self):
+        radiohead.setModeTx()
+
+    def setModeRx(self):
+        radiohead.setModeRx()
