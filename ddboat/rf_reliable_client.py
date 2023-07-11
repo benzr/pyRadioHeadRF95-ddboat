@@ -25,7 +25,7 @@ except:
     pass
 
 rf95 = radio.RF95()
-rf95.init()
+#rf95.init()
 rf95.managerInit(CLIENT_ADDRESS)
 
 rf95.setFrequency(868)
